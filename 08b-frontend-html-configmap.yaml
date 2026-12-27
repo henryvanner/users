@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frontend-html-config
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="es">
+    <head>
+      <meta charset="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>Usuarios K8s</title>
+      <style>
+        body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+        form { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
+        input, button { padding: .5rem; font-size: 1rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: .4rem; text-align: left; }
+        #msg { margin: .5rem 0; font-size: .9rem; }
+      </style>
+    </head>
+    <body>
+      <h2>Registrar usuario</h2>
+      <form id="userForm">
+        <input id="name" placeholder="Nombre" required />
+        <input id="email" type="email" placeholder="Email" required />
+        <button type="submit">Registrar</button>
+      </form>
+      <div id="msg"></div>
+
+      <h2>Usuarios registrados</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+
+      <script>
+        const msg = document.getElementById("msg");
+        const tbody = document.getElementById("tbody");
+
+        async function loadUsers() {
+          const res = await fetch("/api/users");
+          const data = await res.json();
+          tbody.innerHTML = data.map(u => `<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td></tr>`).join("");
+        }
+
+        document.getElementById("userForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("name").value;
+          const email = document.getElementById("email").value;
+          const res = await fetch("/api/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            msg.textContent = "Usuario registrado: " + data.name;
+            e.target.reset();
+            loadUsers();
+          } else {
+            msg.textContent = "Error: " + (data.detail || "no se pudo registrar");
+          }
+        });
+
+        loadUsers();
+      </script>
+    </body>
+    </html>
