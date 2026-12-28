@@ -4,16 +4,37 @@ metadata:
   name: frontend-nginx-config
 data:
   default.conf: |
-    server {
-        listen 80;
-        root /usr/share/nginx/html;
-        index index.html;
+    pid /tmp/nginx.pid;
+    
+    events {}
 
-        location /api/register {
-            proxy_pass http://api-register-svc:8000/users;
-        }
+    http {
+        include /etc/nginx/mime.types;
 
-        location /api/users {
-            proxy_pass http://api-list-svc:8000/users;
+        access_log /dev/stdout;
+        error_log /dev/stderr;
+
+        client_body_temp_path /tmp/client_temp;
+        proxy_temp_path /tmp/proxy_temp;
+        fastcgi_temp_path /tmp/fastcgi_temp;
+        uwsgi_temp_path /tmp/uwsgi_temp;
+        scgi_temp_path /tmp/scgi_temp;
+
+        server {
+            listen 8080;
+            root /usr/share/nginx/html;
+            index index.html;
+
+            location /api/register {
+                proxy_pass http://api-register-svc:8000/users;
+            }
+
+            location /api/users {
+                proxy_pass http://api-list-svc:8000/users;
+            }
+
+            location /healthz {
+                return 200 "OK\n";
+            }
         }
     }
