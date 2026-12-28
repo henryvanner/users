@@ -10,10 +10,10 @@ data:
         index index.html;
 
         location /api/register {
-            proxy_pass http://api-register-svc.api-server.svc.cluster.local:8000/users;
+            proxy_pass http://api-register:8000/users;
         }
 
         location /api/users {
-            proxy_pass http://api-list-svc.api-server.svc.cluster.local:8000/users;
+            proxy_pass http://api-list-svc:8000/users;
         }
     }
