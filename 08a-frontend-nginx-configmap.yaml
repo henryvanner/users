@@ -4,8 +4,6 @@ metadata:
   name: frontend-nginx-config
 data:
   default.conf: |
-    pid /tmp/nginx.pid;
-    
     events {}
 
     http {
