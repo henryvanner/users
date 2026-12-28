@@ -17,6 +17,7 @@ spec:
       containers:
         - name: api-register
           image: henryvanner/api-register:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
           env:
