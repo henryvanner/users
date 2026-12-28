@@ -33,10 +33,7 @@ spec:
                   name: postgres-config
                   key: POSTGRES_PASSWORD
             - name: PGDATA
-              valueFfrom:
-                configMapKeyRef:
-                  name: postgres-config
-                  key: POSTGRES_PGDATA
+              value: /var/lib/postgresql/data/pgdata
           resources:
             requests:
               memory: "64Mi"
