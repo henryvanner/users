@@ -26,6 +26,8 @@ spec:
             - name: html-config
               mountPath: /usr/share/nginx/html/index.html
               subPath: index.html
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               memory: "16Mi"
@@ -40,3 +42,5 @@ spec:
         - name: html-config
           configMap:
             name: frontend-html-config
+        - name: tmp
+          emptyDir: {}
