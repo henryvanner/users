@@ -5,3 +5,4 @@ metadata:
 data:
   POSTGRES_USER: appuser
   POSTGRES_PASSWORD: apppass
+  POSTGRES_PGDATA: /var/lib/postgresql/data/pgdata
