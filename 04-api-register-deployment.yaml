@@ -40,7 +40,3 @@ spec:
             limits:
               memory: "256Mi"
               cpu: "250m"
-      volumes:
-        - name: code
-          configMap:
-            name: api-register-code
