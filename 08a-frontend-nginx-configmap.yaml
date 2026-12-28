@@ -4,8 +4,6 @@ metadata:
   name: frontend-nginx-config
 data:
   default.conf: |
-    events {}
-
     http {
         include /etc/nginx/mime.types;
 
