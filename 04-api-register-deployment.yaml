@@ -30,9 +30,6 @@ spec:
                 configMapKeyRef:
                   name: postgres-config
                   key: POSTGRES_PASSWORD
-          volumeMounts:
-            - name: code
-              mountPath: /app
           resources:
             requests:
               memory: "64Mi"
