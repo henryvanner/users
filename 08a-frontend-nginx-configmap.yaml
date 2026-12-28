@@ -3,18 +3,20 @@ kind: ConfigMap
 metadata:
   name: frontend-nginx-config
 data:
-  default.conf: |
+  nginx.conf: |
+    pid /tmp/nginx.pid;
+    error_log /dev/stderr;
+
+    events {}
+
     http {
         include /etc/nginx/mime.types;
-
         access_log /dev/stdout;
-        error_log /dev/stderr;
-
-        client_body_temp_path /tmp/client_temp;
-        proxy_temp_path /tmp/proxy_temp;
-        fastcgi_temp_path /tmp/fastcgi_temp;
-        uwsgi_temp_path /tmp/uwsgi_temp;
-        scgi_temp_path /tmp/scgi_temp;
+        client_body_temp_path /tmp/client_body;
+        proxy_temp_path /tmp/proxy;
+        fastcgi_temp_path /tmp/fastcgi;
+        uwsgi_temp_path /tmp/uwsgi;
+        scgi_temp_path /tmp/scgi;
 
         server {
             listen 8080;
@@ -27,10 +29,6 @@ data:
 
             location /api/users {
                 proxy_pass http://api-list-svc:8000/users;
-            }
-
-            location /healthz {
-                return 200 "OK\n";
             }
         }
     }
