@@ -34,6 +34,9 @@ spec:
                   key: POSTGRES_PASSWORD
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata
+          volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql/data/pgdata
           resources:
             requests:
               memory: "64Mi"
@@ -41,3 +44,7 @@ spec:
             limits:
               memory: "256Mi"
               cpu: "250m"
+      volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            clainName: postgres-pvc
