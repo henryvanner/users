@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api-list
-          image: henryvanner/api-list:0.0.1
+          image: henryvanner/api-list:0.0.2
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
