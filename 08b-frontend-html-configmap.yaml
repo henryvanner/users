@@ -11,7 +11,7 @@ data:
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>Usuarios K8s</title>
       <style>
-        body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; }
+        body { font-family: sans-serif; max-width: 520px; margin: 2rem auto; padding: 0 1rem; background: #0000ff; }
         form { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.5rem; }
         input, button { padding: .5rem; font-size: 1rem; }
         table { width: 100%; border-collapse: collapse; }
