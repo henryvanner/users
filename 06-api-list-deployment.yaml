@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api-list
-          image: quay.io/henryvanner/api-list:0.0.3
+          image: ghcr.io/henryvanner/api-list:0.0.3
           imagePullPolicy: Always
           ports:
             - containerPort: 8000
